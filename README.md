@@ -62,6 +62,17 @@ python -m src.evaluate --config configs/improved.yaml --checkpoint results/impro
 ```
 Any config value can be overridden, e.g. `--set epochs=1 num_workers=0 batch_size=16` for a quick CPU smoke test.
 
+## CPU smoke test (synthetic data)
+The end-to-end CPU smoke test passed using 20 generated blank 64×64 JPEGs (10 each in
+`ClassA` and `ClassB`). These are synthetic test labels, not PlantVillage classes. The split contained
+16 training and 4 test images. Training ran for one epoch with `pretrained=false` to avoid downloading
+uncached ImageNet weights; evaluation accuracy on this tiny synthetic test split was 0.5000.
+
+The test artifacts are in `tests/fixture/results/`, including `last.pt`, `best.pt`, `log.csv`,
+`run_info.json`, and evaluation outputs. The checkpoint is at `tests/fixture/results/last.pt`.
+`tests/fixture/` is ignored by Git. This confirms the pipeline runs, but it does **not** mean the
+project model has been fully trained or evaluated on the real datasets; real-data results are still pending.
+
 ## Google Colab
 Open `notebooks/colab_run.ipynb` in Colab (Runtime → GPU). Set `REPO_URL` in the clone cell to your GitHub
 repo. The notebook clones, installs requirements, mounts Drive, downloads the data to `/content/data` with

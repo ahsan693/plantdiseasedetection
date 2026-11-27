@@ -5,3 +5,4 @@ results/*
 __pycache__/
 *.pt
 .ipynb_checkpoints/
+tests/fixture/

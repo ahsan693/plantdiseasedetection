@@ -6,4 +6,4 @@ scikit-learn
 matplotlib
 pyyaml
 tqdm
-pillow
+pillow 
