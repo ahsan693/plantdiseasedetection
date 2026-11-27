@@ -1,0 +1,28 @@
+# Baseline: GoogLeNet (as in Mohanty et al., 2016), ImageNet-pretrained, colour images,
+# minimal augmentation (resize + horizontal flip only).
+model_name: googlenet
+pretrained: true
+dropout: 0.0            # unused by GoogLeNet (kept so both configs share one schema)
+image_size: 224
+batch_size: 64
+epochs: 10
+learning_rate: 0.0003
+weight_decay: 0.01
+label_smoothing: 0.0
+seed: 42
+num_workers: 2
+
+augmentation:
+  - name: Resize
+    enabled: true
+    params: {}
+  - name: RandomHorizontalFlip
+    enabled: true
+    params: {p: 0.5}
+
+# Paths are relative to the repository root.
+plantvillage_dir: data/plantvillage/color
+plantdoc_dir: data/plantdoc
+split_file: splits/split.json
+mapping_file: splits/plantdoc_mapping.csv
+output_dir: results/baseline

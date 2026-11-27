@@ -1,0 +1,7 @@
+data/
+checkpoints/
+results/*
+!results/.gitkeep
+__pycache__/
+*.pt
+.ipynb_checkpoints/

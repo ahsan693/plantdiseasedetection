@@ -1,0 +1,40 @@
+# Improved model: EfficientNet-B0, ImageNet-pretrained, strong augmentation to
+# narrow the lab-to-field domain gap, label smoothing and head dropout.
+model_name: efficientnet_b0
+pretrained: true
+dropout: 0.2
+image_size: 224
+batch_size: 64
+epochs: 10
+learning_rate: 0.0003
+weight_decay: 0.01
+label_smoothing: 0.1
+seed: 42
+num_workers: 2
+
+augmentation:
+  - name: RandomResizedCrop
+    enabled: true
+    params: {scale: [0.6, 1.0]}
+  - name: RandomHorizontalFlip
+    enabled: true
+    params: {p: 0.5}
+  - name: RandomRotation
+    enabled: true
+    params: {degrees: 25}
+  - name: ColorJitter
+    enabled: true
+    params: {brightness: 0.3, contrast: 0.3, saturation: 0.3, hue: 0.05}
+  - name: GaussianBlur
+    enabled: true
+    params: {kernel_size: 5, sigma: [0.1, 2.0], p: 0.3}
+  - name: RandomErasing
+    enabled: true
+    params: {p: 0.3, scale: [0.02, 0.2]}
+
+# Paths are relative to the repository root.
+plantvillage_dir: data/plantvillage/color
+plantdoc_dir: data/plantdoc
+split_file: splits/split.json
+mapping_file: splits/plantdoc_mapping.csv
+output_dir: results/improved
